@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Code Explainer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>AI Code Explainer</h1>
+    <p>Paste Python or JavaScript and get a plain-English explanation, checked against your code.</p>
+  </header>
+
+  <main>
+    <aside>
+      <h2>History</h2>
+      <ul id="history"></ul>
+    </aside>
+
+    <div>
+      <form id="form">
+        <div class="row">
+          <label for="language">Language</label>
+          <select id="language">
+            <option value="python">Python</option>
+            <option value="javascript">JavaScript</option>
+          </select>
+          <button type="button" id="example" class="secondary">Load example</button>
+        </div>
+        <label for="code">Your code</label>
+        <textarea id="code" rows="12" maxlength="10000" spellcheck="false" required></textarea>
+        <button type="submit" id="submit">Explain code</button>
+        <p id="status" role="status"></p>
+      </form>
+
+      <section id="result" hidden>
+        <h2>Explanation</h2>
+        <p id="explanation"></p>
+        <ul id="warnings"></ul>
+
+        <h2>Key parts</h2>
+        <div id="legend"></div>
+        <pre id="highlighted"></pre>
+        <ul id="blocks"></ul>
+
+        <h2>Complexity <small>AI estimate</small></h2>
+        <p><strong>Time:</strong> <span id="time"></span></p>
+        <p><strong>Space:</strong> <span id="space"></span></p>
+
+        <h2>Suggested improvement <small>AI suggestion, test before using</small></h2>
+        <p id="optimization"></p>
+        <pre id="diff"></pre>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
